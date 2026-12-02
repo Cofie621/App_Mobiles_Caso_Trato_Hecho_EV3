@@ -1,8 +1,8 @@
 package com.example.myapplication.viewModel
 
 import androidx.lifecycle.ViewModel
-import com.example.myapplication.data.model.LoginErrores
-import com.example.myapplication.data.model.LoginUiState
+import com.example.myapplication.model.LoginErrores
+import com.example.myapplication.model.LoginUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update

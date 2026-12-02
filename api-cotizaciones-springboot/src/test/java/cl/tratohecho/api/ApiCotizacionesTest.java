@@ -1,5 +1,6 @@
 package cl.tratohecho.api;
 
+import cl.tratohecho.api.model.CotizacionItem;
 import cl.tratohecho.api.repository.CotizacionItemRepository;
 import cl.tratohecho.api.repository.HistorialLoginRepository;
 import cl.tratohecho.api.repository.UsuarioRepository;
@@ -12,6 +13,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -89,6 +91,29 @@ class ApiCotizacionesTest {
                 .andExpect(jsonPath("$[0].precio").value(35990.0))
                 .andExpect(jsonPath("$[0].cantidad").value(1))
                 .andExpect(jsonPath("$[0].NombreCliente").value("Brandon"));
+    }
+
+    @Test
+    void eliminarCotizacion_existente_laBorraDeLaBase() throws Exception {
+        Integer id = items.save(new CotizacionItem("Mouse", 14990.0, 1, "Ana")).getId();
+        items.save(new CotizacionItem("Teclado", 35990.0, 1, "Ana"));
+
+        mvc.perform(get("/api/cotizaciones"))
+                .andExpect(jsonPath("$[0].id").value(id));
+
+        mvc.perform(delete("/api/cotizaciones/" + id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true));
+
+        assertThat(items.existsById(id)).isFalse();
+        assertThat(items.count()).isEqualTo(1);
+    }
+
+    @Test
+    void eliminarCotizacion_inexistente_responde404() throws Exception {
+        mvc.perform(delete("/api/cotizaciones/9999"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.success").value(false));
     }
 
     @Test

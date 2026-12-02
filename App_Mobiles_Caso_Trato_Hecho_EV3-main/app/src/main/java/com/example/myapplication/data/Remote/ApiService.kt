@@ -3,8 +3,10 @@ package com.example.myapplication.data.remote
 import com.example.myapplication.data.model.CotizacionItem
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Path
 
 /**
  * Clase que representa los datos que enviamos al servidor
@@ -66,4 +68,11 @@ interface ApiService {
      */
     @GET("api/cotizaciones")
     suspend fun obtenerCotizaciones(): Response<List<CotizacionItem>>
+
+    /**
+     * Endpoint para eliminar un producto de la base de datos.
+     * Hace un DELETE a /api/cotizaciones/{id}.
+     */
+    @DELETE("api/cotizaciones/{id}")
+    suspend fun eliminarCotizacion(@Path("id") id: Int): Response<Map<String, Any>>
 }
