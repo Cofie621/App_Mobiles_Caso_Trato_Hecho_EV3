@@ -5,6 +5,8 @@ import cl.tratohecho.api.dto.ItemDto;
 import cl.tratohecho.api.dto.RespuestaSimple;
 import cl.tratohecho.api.service.CotizacionService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -29,5 +31,15 @@ public class CotizacionController {
     @GetMapping
     public List<ItemDto> listar() {
         return service.listar();
+    }
+
+    /** DELETE /api/cotizaciones/{id} → borra el ítem de la base de datos; 404 si no existe. */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<RespuestaSimple> eliminar(@PathVariable Integer id) {
+        if (service.eliminar(id)) {
+            return ResponseEntity.ok(new RespuestaSimple(true, "Producto eliminado de la base de datos"));
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new RespuestaSimple(false, "No existe un producto con id " + id));
     }
 }

@@ -7,7 +7,7 @@ Se conecta a un **microservicio propio en Spring Boot** que guarda los datos en 
 
 | Carpeta | Qué es |
 |---|---|
-| `App_Mobiles_Caso_Trato_Hecho_EV2-main/` | App Android (Android Studio) |
+| `App_Mobiles_Caso_Trato_Hecho_EV3-main/` | App Android (Android Studio) |
 | `api-cotizaciones-springboot/` | Microservicio Spring Boot 3.4 (Java 17, Maven) + `Script.sql` |
 | `Keys de la apk/` | Keystore de firma (`Keys`, PKCS#12) y APK debug |
 | `Ngrok/` | `ngrok.exe` para publicar el microservicio |
@@ -48,7 +48,7 @@ Requisitos: XAMPP (MySQL), JDK 17 o superior, Maven (o IntelliJ IDEA, que lo tra
    Queda en `http://localhost:3000`. Probar: `http://localhost:3000/api/cotizaciones` debe mostrar los 3 productos de ejemplo.
    (Alternativa: abrir la carpeta en IntelliJ IDEA y ejecutar `ApiCotizacionesApplication`.)
 3. **Túnel:** `ngrok http 3000`. Si la URL no es `https://unelected-backtalk-unhitched.ngrok-free.dev/`, cambiar `BASE_URL` en `RetrofitInstance.kt`.
-4. **App:** abrir `App_Mobiles_Caso_Trato_Hecho_EV2-main/` en Android Studio y ejecutar. Usuario de prueba: `empleado1@empresa.cl` / `123456`.
+4. **App:** abrir `App_Mobiles_Caso_Trato_Hecho_EV3-main/` en Android Studio y ejecutar. Usuario de prueba: `empleado1@empresa.cl` / `123456`.
 
 ## Pruebas
 

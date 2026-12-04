@@ -27,9 +27,7 @@ fun MainScreen(
     val loginEstado by loginViewModel.estado.collectAsState()
     var buscador by remember { mutableStateOf("") }
     val estadoCotizacion by cotizacionViewModel.uiState.collectAsState()
-    LaunchedEffect(Unit) {
-        cotizacionViewModel.cargarCotizacionesDesdeApi()
-    }
+
 
 
     Column(

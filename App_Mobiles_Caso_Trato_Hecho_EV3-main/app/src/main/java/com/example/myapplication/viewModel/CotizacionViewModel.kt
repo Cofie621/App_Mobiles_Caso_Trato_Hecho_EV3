@@ -131,11 +131,29 @@ class CotizacionViewModel(application: Application) : AndroidViewModel(applicati
         return ConversorMoneda.convertir(calcularTotalFinal(), estado.moneda, estado.valorUf, estado.valorDolar)
     }
 
-    fun eliminarProducto(descripcion: String) {
+    fun eliminarProducto(item: CotizacionItem) {
+        // 1) Se quita de la pantalla y del almacenamiento local al instante.
+        //    Si tiene id se borra solo esa fila (antes se borraban todas las de igual descripción).
         _uiState.update { estadoActual ->
-            val nuevaLista = estadoActual.items.filterNot { it.descripcion == descripcion }
+            val nuevaLista = if (item.id != null) {
+                estadoActual.items.filterNot { it.id == item.id }
+            } else {
+                estadoActual.items - item
+            }
             AlmacenamientoLocal.guardarCotizaciones(context, nuevaLista)
             estadoActual.copy(items = nuevaLista)
+        }
+
+        // 2) Se elimina de la base de datos (MySQL) a través de la API.
+        val id = item.id ?: return  // nunca llegó al servidor: no hay nada que borrar allá
+        viewModelScope.launch {
+            try {
+                api.eliminarCotizacion(id)
+            } catch (_: Exception) {
+                // Sin conexión: no se pudo borrar en el servidor
+            }
+            // Se recarga la lista real del servidor; si el borrado falló, el ítem vuelve a aparecer
+            cargarCotizacionesDesdeApi()
         }
     }
 }

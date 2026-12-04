@@ -32,6 +32,16 @@ public class CotizacionService {
         return items.findAllByOrderByIdAsc().stream().map(ItemDto::desde).toList();
     }
 
+    /** Elimina el ítem con ese id. Devuelve false si no existía. */
+    @Transactional
+    public boolean eliminar(Integer id) {
+        if (!items.existsById(id)) {
+            return false;
+        }
+        items.deleteById(id);
+        return true;
+    }
+
     // Valores por defecto para datos incompletos (igual que la API anterior)
     static CotizacionItem aEntidad(ItemDto dto) {
         String descripcion = (dto.descripcion() == null || dto.descripcion().isBlank())

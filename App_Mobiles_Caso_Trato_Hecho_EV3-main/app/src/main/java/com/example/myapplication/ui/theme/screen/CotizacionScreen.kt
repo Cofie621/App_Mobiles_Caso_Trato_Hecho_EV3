@@ -233,7 +233,7 @@ fun CotizacionScreen(
                                 modifier = Modifier.weight(1f)
                             )
                             TextButton(
-                                onClick = { cotizacionViewModel.eliminarProducto(item.descripcion) },
+                                onClick = { cotizacionViewModel.eliminarProducto(item) },
                                 contentPadding = PaddingValues(0.dp),
                                 modifier = Modifier.height(24.dp)
                             ) {

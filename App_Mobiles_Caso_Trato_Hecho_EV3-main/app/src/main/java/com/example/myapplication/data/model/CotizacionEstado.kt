@@ -4,7 +4,9 @@ data class CotizacionItem(
     val descripcion: String,
     val precio: Double,
     val cantidad: Int = 1,
-    val NombreCliente: String
+    val NombreCliente: String,
+    // id de la fila en MySQL; null si el ítem aún no se ha guardado en el servidor
+    val id: Int? = null
 )
 
 data class CotizacionEstado(
