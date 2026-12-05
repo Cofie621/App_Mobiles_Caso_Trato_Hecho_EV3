@@ -1,0 +1,10 @@
+# Archivos generados (no se suben)
+build/
+.gradle/
+.kotlin/
+.cxx/
+target/
+node_modules/
+local.properties
+*.iml
+.DS_Store
